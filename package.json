@@ -1,0 +1,14 @@
+{
+  "name": "twiggy-genie",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1",
+    "express": "^4",
+    "zod": "^3"
+  }
+}
