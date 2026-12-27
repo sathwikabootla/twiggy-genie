@@ -75,3 +75,8 @@ app.all('/mcp', async (req, res) => {
 });
 
 app.listen(process.env.PORT ?? 3000);
+app.get('/', (req, res) => res.send(`<h1>Twiggy Genie</h1>
+<p>Food-ordering MCP server with allergen, diet and confirmation checks.</p>
+<p>MCP endpoint: POST /mcp with a bearer token.</p>
+<p>Test token: POST /api/eval/token</p>
+<p>Not built yet: chat app, login, database, evals.</p>`));
