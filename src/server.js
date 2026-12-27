@@ -7,8 +7,13 @@ import { createStore, Refusal } from './core.js';
 
 // Field names in the dataset must match those used in core.js.
 const load = f => JSON.parse(readFileSync(new URL(`../data/${f}.json`, import.meta.url)));
-const store = createStore({ restaurants: load('restaurants'), dishes: load('dishes') });
 
+const restaurants = load('restaurants').map(r => ({ ...r,
+  open: r.is_open === true, location: { lat: r.lat, lng: r.lng } }));
+const dishes = load('dishes').map(d => ({ ...d,
+  veg: d.veg_type === 'veg', egg: d.veg_type === 'egg',
+  jain: d.jain_friendly === true, prep_min: d.prep_minutes, spice: d.spice_level }));
+const store = createStore({ restaurants, dishes });
 const str = z.string(), num = z.number();
 const dish = z.object({ dish_id: z.any(), name: str, price: num, restaurant_id: z.any(),
   restaurant: str, spice: z.any(), eta_min: num, rating: num.nullable() });
